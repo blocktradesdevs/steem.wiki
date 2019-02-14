@@ -20,7 +20,7 @@ Below shall be described usage examples of new functions.
 
 Syntax is as follows : 
 
-  **create_proposal** creator receiver start_date end_date daily_pay subject url
+*   **create_proposal** creator receiver start_date end_date daily_pay subject url
 
 where : 
   * **create_proposal** - function call name,
@@ -34,13 +34,13 @@ where :
 
 Usage example :
 
-create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "http://url.html"
+_create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "http://url.html"_
 
-create_proposal "blocktrades" "blocktrades" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1600.000 SBD" "hello" "http://url2.html"
+_create_proposal "blocktrades" "blocktrades" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1600.000 SBD" "hello" "http://url2.html"_
 
-create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1700.000 SBD" "hello" "http://url3.html"
+_create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1700.000 SBD" "hello" "http://url3.html"_
 
-create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "http://url4.html"
+_create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "http://url4.html"_
 
 Please notice, that in `Testnet` mode, `SBD` asset should be changed to `TESTS`. 
 
@@ -48,7 +48,7 @@ Please notice, that in `Testnet` mode, `SBD` asset should be changed to `TESTS`.
 
 Syntax is as follows : 
 
-  **update_proposal_votes** voter [set of worker_proposal_id] approve
+*   **update_proposal_votes** voter [set of worker_proposal_id] approve
 
 where:
   * **update_proposal_votes** - function call name,
@@ -58,9 +58,9 @@ where:
 
 Usage example :
 
-update_proposal_votes "jack789" [3,67,44,1] true
+_update_proposal_votes "jack789" [3,67,44,1] true_
 
-update_proposal_votes "jack789" [1] false
+_update_proposal_votes "jack789" [1] false_
 
 **2.3 Common requirements.**
 
