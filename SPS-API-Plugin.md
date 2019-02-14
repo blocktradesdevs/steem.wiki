@@ -23,7 +23,7 @@ This method allows to vote on working proposals. Argument of this method is a js
 {
   "voter" : "blocktrades", 
   "proposal_ids" : [1,2,3], 
-  "approve" : false}
+  "approve" : false
 }
 ```
 
