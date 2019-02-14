@@ -1,10 +1,10 @@
 This wiki will present way of using two new cli_wallet functions for worker proposal purpose.
 
-0. Introduction.
+**0. Introduction.**
 
 A worker proposal system allows Steem users to publicly propose work that they are willing to do in exchange for pay. More info about Worker proposal is on https://steemit.com/blocktrades/@blocktrades/proposing-a-worker-proposal-system-for-steem
 
-1. Cli wallet proposal function description.
+**1. Cli wallet proposal function description.**
 
 To handle worker proposal, there have been added two new functionalities in cli_wallet : 
 * **create_proposal** - this call will create new proposal,
@@ -12,11 +12,11 @@ To handle worker proposal, there have been added two new functionalities in cli_
 
 Both functions will be available in interactive mode. 
 
-2. Cli wallet proposal function usage.
+**2. Cli wallet proposal function usage.**
 
 Below shall be described usage examples of new functions. 
 
-2.1 Usage example of _create_proposal_.
+**2.1 Usage example of _create_proposal_.**
 
 Syntax is as follows : 
 
@@ -44,7 +44,7 @@ create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00
 
 Please notice, that in `Testnet` mode, `SBD` asset should be changed to `TESTS`. 
 
-2.2 Usage example of _update_proposal_votes_.
+**2.2 Usage example of _update_proposal_votes_.**
 
 Syntax is as follows : 
 
@@ -62,6 +62,6 @@ update_proposal_votes "jack789" [3,67,44,1] true
 
 update_proposal_votes "jack789" [1] false
 
-2.3 Common requirements.
+**2.3 Common requirements.**
 
 All arguments in _create_proposal_ and _update_proposal_votes_ are required. If there will be not enough arguments wallet will display error message and no action will be performed.
