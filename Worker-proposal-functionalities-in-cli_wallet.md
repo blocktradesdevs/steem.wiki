@@ -14,7 +14,7 @@ Both functions will be available in interactive mode.
 
 2. Cli wallet proposal function usage.
 
-Below shall be described usage examples of new functions.
+Below shall be described usage examples of new functions. 
 
 2.1 Usage example of _create_proposal_.
 
@@ -61,3 +61,7 @@ Usage example :
 update_proposal_votes "jack789" [3,67,44,1] true
 
 update_proposal_votes "jack789" [1] false
+
+2.3 Requirements.
+
+All arguments in _create_proposal_ and _update_proposal_votes_ are required. If there will be not enough arguments wallet will display error message and no action will be performed.
