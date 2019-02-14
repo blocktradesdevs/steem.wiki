@@ -1,6 +1,23 @@
 SPS API plugin provides RPC api for creating, updating and querying worker proposals in STEEM. It provides following methods:
 
-1. create_proposal
+1. create_proposal - this method allows to create new proposal. 
+This method expects following json structure as parameter:
+`
+{
+  "creator":"blocktrades", 
+  "receiver":"treasury", 
+  "start_date":"2019-03-01T00:00:00", 
+  "end_date":"2019-04-01T00:00:00", 
+  "daily_pay":"1500.000 SBD", 
+  "subject":"this is subject", 
+  "url":"http://url.html"
+}
+`
+
+Curl example:
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.create_proposal", "data" : {"creator":"blocktrades", "receiver":"treasury", "start_date":"2019-03-01T00:00:00", "end_date":"2019-04-01T00:00:00", "daily_pay":"1500.000 SBD", "subject":"this is subject", "url":"http://url.html"}}' http://127.0.0.1:8751`
+
 2. update_proposal_votes
+
 3. get_proposals
 4. get_voter_proposals
