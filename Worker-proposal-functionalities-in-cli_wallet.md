@@ -42,7 +42,7 @@ create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00"
 
 create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "http://url4.html"
 
-Please notice, that in `Testnet` mode, `SBD` asset should be changed to `TESTS`.
+Please notice, that in `Testnet` mode, `SBD` asset should be changed to `TESTS`. 
 
 2.2 Usage example of _update_proposal_votes_.
 
@@ -62,6 +62,6 @@ update_proposal_votes "jack789" [3,67,44,1] true
 
 update_proposal_votes "jack789" [1] false
 
-2.3 Requirements.
+2.3 Common requirements.
 
 All arguments in _create_proposal_ and _update_proposal_votes_ are required. If there will be not enough arguments wallet will display error message and no action will be performed.
