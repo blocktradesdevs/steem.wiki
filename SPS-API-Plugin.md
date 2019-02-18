@@ -23,7 +23,8 @@ Result of the call is a structure holding proposal data with given id:
 }
 ```
 
-Curl example: TODO
+Curl example: 
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.find_proposal", "data" : {"id" : 1234}}' http://127.0.0.1:8751`
 
 ## **list_proposals** 
 This method allows to list all working proposal in the system. This method expects following json structure as parameter:
