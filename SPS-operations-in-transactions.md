@@ -31,8 +31,5 @@ This method allows to vote on working proposals. Argument of this method is a js
 }
 ```
 
-Curl example:
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.update_proposal_votes", "data" : {"voter" : "blocktrades", "proposal_ids" : [1,2,3], "approve" : false}}' http://127.0.0.1:8751`
-
 ## **remove_proposal**
 TODO
