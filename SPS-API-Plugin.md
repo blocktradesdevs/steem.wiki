@@ -24,7 +24,7 @@ Result of the call is a structure holding proposal data with given id:
 ```
 
 Curl example: 
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.find_proposal", "data" : {"id" : 1234}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.find_proposal", "params" : {"id" : 1234}}' http://127.0.0.1:8751`
 
 ## **list_proposals** 
 This method allows to list all working proposal in the system. This method expects following json structure as parameter:
@@ -53,7 +53,7 @@ Result of the call is a vector of structures holding proposal data:
 ```
 
 Curl example:
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","data":{"order_by":"creator", "order_direction":"direction_ascending","active":1}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"order_by":"creator", "order_direction":"direction_ascending","active":1}}' http://127.0.0.1:8751`
 
 ## **list_voter_proposals**
 This method allows to list all working proposals voted by `voter`. This method expects following structure as parameter:
@@ -82,4 +82,4 @@ Result of the call is a vector of structures holding proposal data:
 ```
 
 Curl example:
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "data" : {"voter" : "blocktrades","order_by":"creator", "order_direction":"direction_ascending","active":1}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"voter" : "blocktrades","order_by":"creator", "order_direction":"direction_ascending","active":1}}' http://127.0.0.1:8751`
