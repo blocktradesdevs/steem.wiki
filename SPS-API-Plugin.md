@@ -1,10 +1,13 @@
 SPS API plugin provides RPC api for querying worker proposals in STEEM. It provides following methods:
 
-## **find_proposal**
-This method allows to show proposal with given id. This method expects following json structure as parameter:
+## **find_proposals**
+This method allows to show proposals with given id. This method expects following json structure as parameter:
 ```
 {
-  "id" : id of the proposal
+  "id_set" : [list of ids],
+  "order_by" : results will be sorted by field name given with this parameter,
+  "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending)
+  "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
 }
 ```
 
@@ -24,7 +27,7 @@ Result of the call is a structure holding proposal data with given id:
 ```
 
 Curl example: 
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.find_proposal", "params" : {"id" : 1234}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.find_proposals", "params" : {"id_set" : [1,2,3,4}}' http://127.0.0.1:8751`
 
 ## **list_proposals** 
 This method allows to list all working proposal in the system. This method expects following json structure as parameter:
