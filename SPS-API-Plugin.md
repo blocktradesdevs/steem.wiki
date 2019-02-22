@@ -11,9 +11,9 @@ This method allows to show proposals with given id. This method expects followin
 }
 ```
 
-Result of the call is a structure holding proposal data with given id:
+Result of the call is a vector of structures holding proposal data with given id:
 ```
-{
+[{
   "id" : proposal id,
   "creator":"blocktrades", 
   "receiver":"treasury", 
@@ -23,7 +23,7 @@ Result of the call is a structure holding proposal data with given id:
   "subject":"this is subject", 
   "url":"http://url.html",
   "total_votes" : number of votes
-}
+}]
 ```
 
 Curl example: 
