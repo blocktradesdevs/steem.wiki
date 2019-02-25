@@ -117,15 +117,15 @@ _find_proposal 1_
 **2.6 Usage example of _remove_proposal_**
 
 Syntax is as follows : 
-*   **remove_proposal** deleter id
+*   **remove_proposal** deleter [ids]
 
 where:
   *  **deleter** - account authorized to delete given proposal,
-  *  **id**      - id of proposal to be deleted.
+  *  **ids**     - array with ids of proposal to be deleted.
 
 Usage example :
 
-_remove_proposal "initminer" 14_
+_remove_proposal "initminer" [14,25,15]_
 
 **2.7 Common requirements.**
 
