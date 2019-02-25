@@ -34,8 +34,10 @@ This method allows to list all working proposal in the system. This method expec
 
 ```
 {
-  "order_by" : results will be sorted by field name given with this parameter,
-  "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending)
+  "start" : starting value for a query,
+  "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_total_votes,
+  "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
+  "limit" : result count will be limitied to this value,
   "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
 }
 ```
@@ -56,7 +58,7 @@ Result of the call is a vector of structures holding proposal data:
 ```
 
 Curl example:
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"order_by":"creator", "order_direction":"direction_ascending","active":1}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades, ""order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"active":1}}' http://127.0.0.1:8751`
 
 ## **list_voter_proposals**
 This method allows to list all working proposals voted by `voter`. This method expects following structure as parameter:
@@ -65,6 +67,7 @@ This method allows to list all working proposals voted by `voter`. This method e
   "voter" : "blocktrades",
   "order_by" : results will be sorted by field name given with this parameter,
   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
+  "limit" : result count will be limitied to this value,
   "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
 }
 ```
@@ -85,4 +88,4 @@ Result of the call is a vector of structures holding proposal data:
 ```
 
 Curl example:
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"voter" : "blocktrades","order_by":"creator", "order_direction":"direction_ascending","active":1}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"voter" : "blocktrades","order_by":"creator", "order_direction":"direction_ascending","limit":10,"active":1}}' http://127.0.0.1:8751`
