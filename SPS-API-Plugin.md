@@ -4,10 +4,7 @@ SPS API plugin provides RPC api for querying worker proposals in STEEM. It provi
 This method allows to show proposals with given id. This method expects following json structure as parameter:
 ```
 {
-  "id_set" : [list of ids],
-  "order_by" : results will be sorted by field name given with this parameter,
-  "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending)
-  "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
+  "id_set" : [list of ids]
 }
 ```
 
