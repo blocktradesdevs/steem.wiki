@@ -11,7 +11,7 @@ To handle worker proposal, there have been added two new functionalities in cli_
 * **update_proposal_votes** - update already existing worker proposals,
 * **list_proposals** - display all proposals,
 * **list_voter_proposals** - display all voters proposals,
-* **find_proposal** - display info about wanted proposal,
+* **find_proposals** - display info about wanted proposal,
 * **remove_proposal** - remove given proposal.
 
 Both functions will be available in interactive mode. 
@@ -67,21 +67,22 @@ _update_proposal_votes "jack789" [1] false_
 **2.3 Usage example of _list_proposals_**
 
 Syntax is as follows : 
-*   **list_proposals** order_by order_type active
+*   **list_proposals** start order_by order_type limit active
 
 where:
-  *  **voter**      - voter which proposal shall be list,
-  *  **order_by**   - select field by which list shall be sorted ["id", "creator", "receiver", "start_date", "end_date", "daily_pay", "subject", "url"],
+  *  **start**      - starting value for querying results,
+  *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
+  *  **limit**      - query limit,
   *  **active**     - select proposal to list [ 1 - active proposals, 0 - inactive proposals, -1 - all proposals].
 
 Usage example :
 
-_list_proposals "id" "asc" 1_
+_list_proposals 0 "creator" "asc" 10 1_
 
-_list_proposals "id" "desc" 0_
+_list_proposals 0 "date" "desc" 10 0_
 
-_list_proposals "id" "asc" -1_
+_list_proposals 0 "votes" "asc" 10 -1_
 
 **2.4 Usage example of _list_voter_proposals_**
 
@@ -90,29 +91,32 @@ Syntax is as follows :
 
 where:
   *  **voter**      - voter which proposal shall be list,
-  *  **order_by**   - select field by which list shall be sorted ["id", "creator", "receiver", "start_date", "end_date", "daily_pay", "subject", "url"],
+  *  **order_by**   - select field by which list shall be sorted [[ "creator","start_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
+  *  **limit**      - query limit,
   *  **active**     - select proposal to list [ 1 - active proposals, 0 - inactive proposals, -1 - all proposals].
 
 Usage example :
 
-_list_voter_proposals "initminer" "id" "asc" 1_
+_list_voter_proposals "initminer" "creator" "asc" 10 1_
 
-_list_voter_proposals "initminer" "id" "desc" 0_
+_list_voter_proposals "initminer" "date" "desc" 10 0_
 
-_list_voter_proposals "initminer" "id" "asc" -1_
+_list_voter_proposals "initminer" "votes" "asc" 10 -1_
 
 **2.5 Usage example of _find_proposal_**
 
 Syntax is as follows : 
-*   **_find_proposal_** id
+*   **_find_proposals_** ids
 
 where:
-  *  **id** - wanted proposal id.
+  *  **ids** - array with ids of wanted proposals to be founded.
 
 Usage example :
 
-_find_proposal 1_
+_find_proposals [1]_
+
+_find_proposals [1,2,3,4]_
 
 **2.6 Usage example of _remove_proposal_**
 
