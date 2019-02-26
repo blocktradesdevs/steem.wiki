@@ -32,7 +32,7 @@ This method allows to list all working proposal in the system. This method expec
 ```
 {
   "start" : starting value for a query,
-  "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_total_votes,
+  "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
   "limit" : result count will be limitied to this value,
   "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
@@ -62,7 +62,7 @@ This method allows to list all working proposals voted by `voter`. This method e
 ```
 {
   "voter" : "blocktrades",
-  "order_by" : results will be sorted by field name given with this parameter,
+  "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
   "limit" : result count will be limitied to this value,
   "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
