@@ -32,4 +32,10 @@ This method allows to vote on working proposals. Argument of this method is a js
 ```
 
 ## **remove_proposal**
-TODO
+This method allows the creator to remove created proposals. Argument of this method is a json structure as follows:
+```
+{
+  "proposal_owner" : "blocktrades",
+  "proposal_ids" : [1,2,3]
+}
+```
