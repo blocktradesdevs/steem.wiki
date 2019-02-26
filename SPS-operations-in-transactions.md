@@ -34,7 +34,7 @@ Result of the call is a structure holding id of created proposal:
 }
 ```
 
-Datatype:
+Data type:
 ```
 {
   "id" : uint64_t
