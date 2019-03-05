@@ -2,7 +2,7 @@
 ## test cases
 
 1|TEST CASE DESCR.|FIELD|VALUE|SUGGESTED METHOD RESPONSE|RESULT
--|---------------------------|-----------------|--------------------|-------------------------|------
+-|----------------|-----|-----|-------------------------|------
 -|_**non-existent `creator`**_| `creator` | **“fake_creator”**	| “Creator account doesn’t exist”| no data created
 -|                      |receiver         | “treasury”          ||	
 -|                      |start_date       |"2019-03-01T00:00:00"||	
