@@ -25,6 +25,7 @@ Data listing (SPS API Plugin):
 * list_voter_proposals
 
 ## 3.  Tests of transaction consistency.
-
+       ...to be explicated...
 
 ## 4.  Load tests.
+       ...to be explicated...
