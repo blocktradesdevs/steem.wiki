@@ -1,4 +1,4 @@
-# cli_wallet functional tests
+# cli_wallet functional tests proposal
 
 ## 1. Functionality tests for expected , propper data.
 
