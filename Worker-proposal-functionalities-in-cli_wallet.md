@@ -24,7 +24,7 @@ Below shall be described usage examples of new functions.
 
 Syntax is as follows : 
 
-*   **create_proposal** creator receiver start_date end_date daily_pay subject url
+*   **create_proposal** creator receiver start_date end_date daily_pay subject url broadcast
 
 where : 
   * **create_proposal** - function call name,
@@ -34,35 +34,37 @@ where :
   * **end_date** - end date of proposal,
   * **daily_pay** - the amount of SBD that is being requested to be paid out daily,
   * **subject** - briefly description of proposal of its title,
-  * **url** - link to page with description of proposal [can be empty string].
+  * **url** - link to page with description of proposal [can be empty string],
+  * **broadcast** - should transaction be broadcasted or not.
 
 Usage example :
 
-_create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "http://url.html"_
+_create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "http://url.html" true_
 
-_create_proposal "blocktrades" "blocktrades" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1600.000 SBD" "hello" "http://url2.html"_
+_create_proposal "blocktrades" "blocktrades" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1600.000 SBD" "hello" "http://url2.html" true_
 
-_create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1700.000 SBD" "hello" "http://url3.html"_
+_create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1700.000 SBD" "hello" "http://url3.html" true_
 
-_create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "http://url4.html"_
+_create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "http://url4.html" true_
 
 **2.2 Usage example of _update_proposal_votes_.**
 
 Syntax is as follows : 
 
-*   **update_proposal_votes** voter [set of worker_proposal_id] approve
+*   **update_proposal_votes** voter [set of worker_proposal_id] approve broadcast
 
 where:
   * **update_proposal_votes** - function call name,
   * **voter** - voting account,
   * **[set of worker_proposal_id]** - array with proposal ids,
-  * **approve** - set if proposals should be approved or not [true or false].
+  * **approve** - set if proposals should be approved or not [true or false],
+  * **broadcast** - should transaction be broadcasted or not.
 
 Usage example :
 
-_update_proposal_votes "jack789" [3,67,44,1] true_
+_update_proposal_votes "jack789" [3,67,44,1] true true_
 
-_update_proposal_votes "jack789" [1] false_
+_update_proposal_votes "jack789" [1] false true_
 
 **2.3 Usage example of _list_proposals_**
 
@@ -71,18 +73,20 @@ Syntax is as follows :
 
 where:
   *  **start**      - starting value for querying results,
-  *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "total_votes"],
+  *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
   *  **active**     - select proposal to list [ 1 - active proposals, 0 - inactive proposals, -1 - all proposals].
 
 Usage example :
 
-_list_proposals 0 "creator" "asc" 10 1_
+_list_proposals "" "creator" "asc" 10 1_
 
-_list_proposals 0 "date" "desc" 10 0_
+_list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 0_
 
-_list_proposals 0 "votes" "asc" 10 -1_
+_list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 0_
+
+_list_proposals 10 "total_votes" "asc" 10 -1_
 
 **2.4 Usage example of _list_voter_proposals_**
 
@@ -91,7 +95,7 @@ Syntax is as follows :
 
 where:
   *  **voter**      - voter which proposal shall be list,
-  *  **order_by**   - select field by which list shall be sorted [[ "creator","start_date", "total_votes"],
+  *  **order_by**   - select field by which list shall be sorted [[ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
   *  **active**     - select proposal to list [ 1 - active proposals, 0 - inactive proposals, -1 - all proposals].
@@ -100,9 +104,11 @@ Usage example :
 
 _list_voter_proposals "initminer" "creator" "asc" 10 1_
 
-_list_voter_proposals "initminer" "date" "desc" 10 0_
+_list_voter_proposals "initminer" "start_date" "desc" 10 0_
 
-_list_voter_proposals "initminer" "votes" "asc" 10 -1_
+_list_voter_proposals "initminer" "end_date" "desc" 10 0_
+
+_list_voter_proposals "initminer" "total_votes" "asc" 10 -1_
 
 **2.5 Usage example of _find_proposal_**
 
@@ -121,15 +127,16 @@ _find_proposals [1,2,3,4]_
 **2.6 Usage example of _remove_proposal_**
 
 Syntax is as follows : 
-*   **remove_proposal** deleter [ids]
+*   **remove_proposal** deleter [ids] broadcast
 
 where:
   *  **deleter** - account authorized to delete given proposal,
-  *  **ids**     - array with ids of proposal to be deleted.
+  *  **ids**     - array with ids of proposal to be deleted,
+  *  **broadcast** - should transaction be broadcasted or not.
 
 Usage example :
 
-_remove_proposal "initminer" [14,25,15]_
+_remove_proposal "initminer" [14,25,15] true_
 
 **2.7 Common requirements.**
 
