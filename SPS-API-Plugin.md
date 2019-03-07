@@ -38,7 +38,7 @@ This method allows to list all working proposal in the system. This method expec
   "active" : show results only with flag active set to (active == 1, inactive == 0, all == -1)
 }
 ```
-*Note*: please note that start value and parameter chosen in order_by are bound. If you chose by_start_date a start parameter have to be in date format etc.
+**Note**: please note that start value and parameter chosen in order_by are bound. If you chose by_start_date a start parameter have to be in date format etc.
 
 Result of the call is a vector of structures holding proposal data:
 ```
