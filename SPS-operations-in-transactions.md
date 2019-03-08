@@ -10,7 +10,7 @@ This method allows to create new proposal. Method expects following json structu
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"http://url.html"
+  "url":"perm link"
 }
 ```
 
