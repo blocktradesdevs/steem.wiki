@@ -34,18 +34,18 @@ where :
   * **end_date** - end date of proposal,
   * **daily_pay** - the amount of SBD that is being requested to be paid out daily,
   * **subject** - briefly description of proposal of its title,
-  * **url** - link to page with description of proposal [can be empty string],
+  * **url** - permalink to page with description of proposal [can be empty string],
   * **broadcast** - should transaction be broadcasted or not.
 
 Usage example :
 
-_create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "http://url.html" true_
+_create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" true_
 
-_create_proposal "blocktrades" "blocktrades" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1600.000 SBD" "hello" "http://url2.html" true_
+_create_proposal "blocktrades" "blocktrades" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1600.000 SBD" "hello" "mypermalink2" true_
 
-_create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1700.000 SBD" "hello" "http://url3.html" true_
+_create_proposal "blocktrades" "null" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1700.000 SBD" "hello" "mypermalink3" true_
 
-_create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "http://url4.html" true_
+_create_proposal "blocktrades" "ann17" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1800.000 SBD" "hello" "mypermalink4" true_
 
 **2.2 Usage example of _update_proposal_votes_.**
 
