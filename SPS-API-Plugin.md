@@ -18,7 +18,7 @@ Result of the call is a vector of structures holding proposal data with given id
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"permlink",
+  "url":"mypermalink",
   "total_votes" : number of votes
 }]
 ```
@@ -50,7 +50,7 @@ Result of the call is a vector of structures holding proposal data:
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"permlink",
+  "url":"mypermalink",
   "total_votes" : number of votes
 }]
 ```
@@ -80,7 +80,7 @@ Result of the call is a vector of structures holding proposal data:
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"permlink",
+  "url":"mypermalink",
   "total_votes" : number of votes
 }]
 ```
