@@ -38,7 +38,7 @@
 
   "subject":"this is subject", 
 
-  "url":"http://url.html"
+  "url":"mypermalink"
 }
 
 
