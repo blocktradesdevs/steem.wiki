@@ -18,7 +18,7 @@ Result of the call is a vector of structures holding proposal data with given id
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"mypermalink",
+  "permlink":"mypermalink",
   "total_votes" : number of votes
 }]
 ```
@@ -50,7 +50,7 @@ Result of the call is a vector of structures holding proposal data:
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"mypermalink",
+  "permlink":"mypermalink",
   "total_votes" : number of votes
 }]
 ```
@@ -72,17 +72,19 @@ This method allows to list all working proposals voted by `voter`. This method e
 
 Result of the call is a vector of structures holding proposal data:
 ```
-[{
-  "id" : proposal id,
-  "creator":"blocktrades", 
-  "receiver":"treasury", 
-  "start_date":"2019-03-01T00:00:00", 
-  "end_date":"2019-04-01T00:00:00", 
-  "daily_pay":"1500.000 SBD", 
-  "subject":"this is subject", 
-  "url":"mypermalink",
-  "total_votes" : number of votes
-}]
+{
+  voter : [{
+    "id" : proposal id,
+    "creator":"blocktrades", 
+    "receiver":"treasury", 
+    "start_date":"2019-03-01T00:00:00", 
+    "end_date":"2019-04-01T00:00:00", 
+    "daily_pay":"1500.000 SBD", 
+    "subject":"this is subject", 
+    "permlink":"mypermalink",
+    "total_votes" : number of votes
+  }]
+}
 ```
 
 Curl example:
