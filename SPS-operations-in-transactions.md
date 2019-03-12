@@ -10,7 +10,7 @@ This method allows to create new proposal. Method expects following json structu
   "end_date":"2019-04-01T00:00:00", 
   "daily_pay":"1500.000 SBD", 
   "subject":"this is subject", 
-  "url":"mypermalink"
+  "permlink":"mypermalink"
 }
 ```
 
@@ -23,21 +23,7 @@ Data types for each field:
   "end_date": date iso string, 
   "daily_pay": asset, 
   "subject": string, 
-  "url": string (permalink)
-}
-```
-
-Result of the call is a structure holding id of created proposal:
-```
-{
-  "id" : id of the proposal
-}
-```
-
-Data type:
-```
-{
-  "id" : uint64_t
+  "permlink": string (permlink)
 }
 ```
 
