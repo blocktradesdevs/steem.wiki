@@ -34,7 +34,7 @@ where :
   * **end_date** - end date of proposal,
   * **daily_pay** - the amount of SBD that is being requested to be paid out daily,
   * **subject** - briefly description of proposal of its title,
-  * **permlink** - permalink to page with description of proposal [can be empty string],
+  * **permlink** - valid permalink to existing page with description of proposal ,
   * **broadcast** - should transaction be broadcasted or not.
 
 Usage example :
