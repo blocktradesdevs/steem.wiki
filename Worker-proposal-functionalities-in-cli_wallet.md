@@ -34,7 +34,7 @@ where :
   * **end_date** - end date of proposal,
   * **daily_pay** - the amount of SBD that is being requested to be paid out daily,
   * **subject** - briefly description of proposal of its title,
-  * **url** - permalink to page with description of proposal [can be empty string],
+  * **permlink** - permalink to page with description of proposal [can be empty string],
   * **broadcast** - should transaction be broadcasted or not.
 
 Usage example :
@@ -76,17 +76,17 @@ where:
   *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **active**     - select proposal to list [ 1 - active proposals, 0 - inactive proposals, -1 - all proposals].
+  *  **status**     - select proposal to list ["active", "inactive", "all"].
 
 Usage example :
 
 _list_proposals "" "creator" "asc" 10 1_
 
-_list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 0_
+_list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 "inactive"_
 
-_list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 0_
+_list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 "active"_
 
-_list_proposals 10 "total_votes" "asc" 10 -1_
+_list_proposals 10 "total_votes" "asc" 10 "all"_
 
 **2.4 Usage example of _list_voter_proposals_**
 
@@ -94,21 +94,21 @@ Syntax is as follows :
 *   **_list_voter_proposals_** voter order_by order_type active
 
 where:
-  *  **voter**      - voter which proposal shall be list,
+  *  **voter**      - starting string for search voter accounts,
   *  **order_by**   - select field by which list shall be sorted [[ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **active**     - select proposal to list [ 1 - active proposals, 0 - inactive proposals, -1 - all proposals].
+  *  **status**     - select proposal to list ["active", "inactive", "all"].
 
 Usage example :
 
-_list_voter_proposals "initminer" "creator" "asc" 10 1_
+_list_voter_proposals "initminer" "creator" "asc" 10 "active"_
 
-_list_voter_proposals "initminer" "start_date" "desc" 10 0_
+_list_voter_proposals "initminer" "start_date" "desc" 10 "inactive"_
 
-_list_voter_proposals "initminer" "end_date" "desc" 10 0_
+_list_voter_proposals "initminer" "end_date" "desc" 10 "inactive"_
 
-_list_voter_proposals "initminer" "total_votes" "asc" 10 -1_
+_list_voter_proposals "initminer" "total_votes" "asc" 10 "all"_
 
 **2.5 Usage example of _find_proposal_**
 
