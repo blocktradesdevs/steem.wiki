@@ -88,4 +88,4 @@ Result of the call is a vector of structures holding proposal data:
 ```
 
 Curl example:
-`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"voter" : "blocktrades","order_by":"creator", "order_direction":"direction_ascending","limit":10,"status":"all"}}' http://127.0.0.1:8751`
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"voter" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all"}}' http://127.0.0.1:8751`
