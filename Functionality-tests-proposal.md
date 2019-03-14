@@ -1,0 +1,70 @@
+# cli_wallet functional tests proposal
+
+## 1. Functionality tests for expected , propper data.
+
+  ### Data entry (SPS transactions):
+ >  ###  create_proposal 
+ > ### update_proposal_votes
+ > ### remove_proposal 
+
+### Data listing (SPS API Plugin): 
+ > ### find_proposals
+ > ### list_proposals
+ > ### list_voter_proposals
+
+## 2. Functionality tests for unexpected / inconsistent data.
+
+###  Data entry (SPS transactions):
+>  ### [create_proposal](_create_proposal) 
+test cases:
+
+1.  **non-existent `creator`**
+    *   e.g.**`creator`**	 = “fake_creator”	
+    *    _**exp. response**_:  “Creator account doesn’t exist”	
+    *    _**result**_: 	 no data created
+
+1. **non-existent `receiver`**
+    *  e.g. **`receiver`**	 = “fake_creator”	
+    *    _**exp. response**_:  “Receiver account doesn’t exist”	
+    *    _**result**_: 	 no data created
+1. **fault `start_date` string**
+    *   e.g.**`start_date`**	 = "2019-13-01T00:00:93"	
+    *    _**exp. response**_:  “Start date error”	
+    *    _**result**_: 	 no data created
+1. **fault `start_date` string format**
+    *   e.g.**`start_date`**	 = "2019-1T00:00:93"	
+    *    _**exp. response**_:  “Start date error"	
+    *    _**result**_: 	 no data created
+1. **fault `end_date` string**
+    *   e.g.**`end_date`**	 = "2019-14-01T00:88:00"	
+    *    _**exp. response**_:  “End date error”	
+    *    _**result**_: 	 no data created
+1. **fault `end_date` string format**
+    *   e.g.**`end_date`**	 = 	"2019-1T00:00:93"
+    *    _**exp. response**_:  “End date error”	
+    *    _**result**_: 	 no data created
+1. **`start_date` >= `end_date`**
+    *   e.g.**`start_date`**	 = 	"2019-03-01T00:00:00"
+    *   e.g.**`end_date`**	 = 	"2019-04-01T00:00:00"
+    *    _**exp. response**_:  “End date earlier than Start date”	
+    *    _**result**_: 	 no data created
+1. **fault `url` **
+    *   e.g.**`url`**	 = 	“fake_url”
+    *    _**exp. response**_:  “URL error”	
+    *    _**result**_: 	 no data created
+
+
+> **update_proposal_votes**
+
+> **remove_proposal**
+
+Data listing (SPS API Plugin): 
+ > ### find_proposals
+ > ### list_proposals
+ > ### list_voter_proposals
+
+## 3.  Tests of transaction consistency.
+       ...to be explicated...
+
+## 4.  Load tests.
+       ...to be explicated...
