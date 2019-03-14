@@ -94,7 +94,7 @@ Syntax is as follows :
 *   **_list_voter_proposals_** voter order_by order_type active
 
 where:
-  *  **voter**      - starting string for search voter accounts,
+  *  **start**      - starting value for a query,
   *  **order_by**   - select field by which list shall be sorted [[ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
