@@ -27,28 +27,34 @@ test cases:
     *  e.g. **`receiver`**	 = “fake_creator”	
     *    _**exp. response**_:  “Receiver account doesn’t exist”	
     *    _**result**_: 	 no data created
+
 1. **fault `start_date` string**
     *   e.g.**`start_date`**	 = "2019-13-01T00:00:93"	
     *    _**exp. response**_:  “Start date error”	
     *    _**result**_: 	 no data created
+
 1. **fault `start_date` string format**
     *   e.g.**`start_date`**	 = "2019-1T00:00:93"	
     *    _**exp. response**_:  “Start date error"	
     *    _**result**_: 	 no data created
+
 1. **fault `end_date` string**
     *   e.g.**`end_date`**	 = "2019-14-01T00:88:00"	
     *    _**exp. response**_:  “End date error”	
     *    _**result**_: 	 no data created
+
 1. **fault `end_date` string format**
     *   e.g.**`end_date`**	 = 	"2019-1T00:00:93"
     *    _**exp. response**_:  “End date error”	
     *    _**result**_: 	 no data created
+
 1. **`start_date` >= `end_date`**
     *   e.g.**`start_date`**	 = 	"2019-03-01T00:00:00"
     *   e.g.**`end_date`**	 = 	"2019-04-01T00:00:00"
     *    _**exp. response**_:  “End date earlier than Start date”	
     *    _**result**_: 	 no data created
-1. **fault `url` **
+
+1. **fault `url`**
     *   e.g.**`url`**	 = 	“fake_url”
     *    _**exp. response**_:  “URL error”	
     *    _**result**_: 	 no data created
