@@ -63,7 +63,20 @@ test cases:
     *    _**result**_: 	 no data created
 
 
+
 > **update_proposal_votes**
+ *  "voter" : "blocktrades", 
+*   "proposal_ids" : [1,2,3], 
+*   "approve" : false
+1.  **non-existent `creator`**
+    *   e.g.**`voter`**	 = “fake_voter”	
+    *    _**exp. response**_:  “Voter account doesn’t exist”	
+    *    _**result**_: 	 no data updated
+1.  **non-existent `proposal_ids`**
+    *   e.g.**`proposal_ids`**	 = “fake_proposal_ids”	
+    *    _**exp. response**_:  “Proposals not found”	
+    *    _**result**_: 	 no data updated
+
 
 > **remove_proposal**
 
