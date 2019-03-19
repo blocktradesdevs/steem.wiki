@@ -53,7 +53,10 @@ test cases:
     *   e.g.**`end_date`**	 = 	"2019-04-01T00:00:00"
     *    _**exp. response**_:  “End date earlier than Start date”	
     *    _**result**_: 	 no data created
-
+1. **`end_date` < NOW**
+    *   e.g.**`end_date`**	 <	NOW
+    *    _**exp. response**_:  “End date earlier than NOW”	
+    *    _**result**_: 	 no data created
 1. **fault `url`**
     *   e.g.**`url`**	 = 	“fake_url”
     *    _**exp. response**_:  “URL error”	
