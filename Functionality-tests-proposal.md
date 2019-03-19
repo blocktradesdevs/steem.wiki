@@ -64,23 +64,41 @@ test cases:
 
 
 
-> **update_proposal_votes**
+> ### **update_proposal_votes**
  *  "voter" : "blocktrades", 
 *   "proposal_ids" : [1,2,3], 
 *   "approve" : false
-1.  **non-existent `creator`**
+
+test cases:
+
+1.  **non-existent `voter`**
     *   e.g.**`voter`**	 = “fake_voter”	
     *    _**exp. response**_:  “Voter account doesn’t exist”	
-    *    _**result**_: 	 no data updated
+    *    _**result**_: 	 no data changed
 1.  **non-existent `proposal_ids`**
     *   e.g.**`proposal_ids`**	 = “fake_proposal_ids”	
     *    _**exp. response**_:  “Proposals not found”	
-    *    _**result**_: 	 no data updated
+    *    _**result**_: 	 no data changed
 
 
-> **remove_proposal**
+> ### **remove_proposal**
+* "proposal_owner" : "blocktrades",
+*   "proposal_ids" : [1,2,3]
 
-Data listing (SPS API Plugin): 
+test cases:
+
+1.  **non-existent `proposal_owner`**
+    *   e.g.**`proposal_owner`**	 = “fake_proposal_owner”	
+    *    _**exp. response**_:  “Proposal_owner account doesn’t exist”	
+    *    _**result**_: 	 no data changed
+1.  **non-existent `proposal_ids`**
+    *   e.g.**`proposal_ids`**	 = “fake_proposal_ids”	
+    *    _**exp. response**_:  “Proposals not found”	
+    *    _**result**_: 	 no data changed
+
+
+
+### Data listing (SPS API Plugin): 
  > ### find_proposals
  > ### list_proposals
  > ### list_voter_proposals
