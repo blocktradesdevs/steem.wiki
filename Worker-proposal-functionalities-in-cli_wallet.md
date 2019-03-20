@@ -74,19 +74,18 @@ Syntax is as follows :
 where:
   *  **start**      - starting value for querying results,
   *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "end_date", "total_votes"],
-  *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
   *  **status**     - select proposal to list ["active", "inactive", "all"].
 
 Usage example :
 
-_list_proposals "" "creator" "asc" 10 1_
+_list_proposals "" "creator" 10 1_
 
-_list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 "inactive"_
+_list_proposals "2019-03-01T00:00:00" "start_date" 10 "inactive"_
 
-_list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 "active"_
+_list_proposals "2019-03-01T00:00:00" "end_date" 10 "active"_
 
-_list_proposals 10 "total_votes" "asc" 10 "all"_
+_list_proposals 10 "total_votes" 10 "all"_
 
 **2.4 Usage example of _list_voter_proposals_**
 
@@ -96,19 +95,18 @@ Syntax is as follows :
 where:
   *  **start**      - starting value for a query,
   *  **order_by**   - select field by which list shall be sorted [[ "creator", "start_date", "end_date", "total_votes"],
-  *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
   *  **status**     - select proposal to list ["active", "inactive", "all"].
 
 Usage example :
 
-_list_voter_proposals "initminer" "creator" "asc" 10 "active"_
+_list_voter_proposals "initminer" "creator" 10 "active"_
 
-_list_voter_proposals "initminer" "start_date" "desc" 10 "inactive"_
+_list_voter_proposals "initminer" "start_date" 10 "inactive"_
 
-_list_voter_proposals "initminer" "end_date" "desc" 10 "inactive"_
+_list_voter_proposals "initminer" "end_date" 10 "inactive"_
 
-_list_voter_proposals "initminer" "total_votes" "asc" 10 "all"_
+_list_voter_proposals "initminer" "total_votes" 10 "all"_
 
 **2.5 Usage example of _find_proposal_**
 
