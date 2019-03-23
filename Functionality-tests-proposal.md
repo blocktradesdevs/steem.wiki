@@ -91,17 +91,60 @@ test cases:
     *   e.g.**`proposal_owner`**	 = “fake_proposal_owner”	
     *    _**exp. response**_:  “Proposal_owner account doesn’t exist”	
     *    _**result**_: 	 no data changed
-1.  **non-existent `proposal_ids`**
-    *   e.g.**`proposal_ids`**	 = “fake_proposal_ids”	
+1.  **non-existent `proposal_ids` in the array**
+    *   e.g.**`proposal_ids`**	 = “[1,2,non-existent-id]”	
+    *    _**exp. response**_:  “Proposals not found”	
+    *    _**result**_: 	 no data changed
+1.  **wrong format of `proposal_ids` in the array**
+    *   e.g.**`proposal_ids`**	 = “[1,2,r]”	
+    *    _**exp. response**_:  “Proposals not found”	
+    *    _**result**_: 	 no data changed
+1.  **empty `proposal_ids`  array**
+    *   e.g.**`proposal_ids`**	 = “[]”	
     *    _**exp. response**_:  “Proposals not found”	
     *    _**result**_: 	 no data changed
 
 
-
 ### Data listing (SPS API Plugin): 
  > ### find_proposals
+
+ * "id_set" : [list of ids]
+
+test cases:
+
+1.  **non-existent `id` in the `id_set` array**
+    *   e.g.**`id_set`**	 = “[1,2,non-existent-id]”	
+    *    _**exp. response**_:  “Proposals not found”	
+    *    _**result**_: 	 no data displayed
+1.  **wrong format of `id` in the `id_set` array**
+    *   e.g.**`id_set`**	 = “[1,2,r]”	
+    *    _**exp. response**_:  “Id format error”	
+    *    _**result**_: 	 no data displayed
+1.  **empty `id_set` set array**
+    *   e.g.**`id_set`**	 = “[]”	
+    *    _**exp. response**_:  “Proposals not found”	
+    *    _**result**_: 	 no data displayed
+
  > ### list_proposals
+
+ * "start" : starting value for a query,
+ * "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
+ * "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
+ * "limit" : result count will be limitied to this value,
+ * "status" : show results only with given status (active, inactive, all)
+
+
+'{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
+
  > ### list_voter_proposals
+* "start" : starting value for a query,
+*   "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
+*   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
+*   "limit" : result count will be limitied to this value,
+*   "status" : show results only with given status (active, inactive, all)
+
+
+'{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all"}}' 
 
 ## 3.  Tests of transaction consistency.
        ...to be explicated...
