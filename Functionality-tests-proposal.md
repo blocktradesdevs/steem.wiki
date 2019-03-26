@@ -140,7 +140,8 @@ test cases:
     *    _**exp. response**_:  “Creator account doesn’t exist”	
     *    _**result**_: 	 list start since closest next, previous account? next? previous? empty string?
 
-1. wrong parameter for **`order_by`**?
+1. parameter for **`order_by`** not consistent with **`start`**
+    *   e.g.**`start`**	 = “start_account” and  **`order_by`** = **`by_start_date`**
 
 '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
 
