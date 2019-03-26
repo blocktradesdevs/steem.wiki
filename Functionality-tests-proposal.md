@@ -115,11 +115,13 @@ test cases:
 1.  **non-existent `id` in the `id_set` array**
     *   e.g.**`id_set`**	 = “[1,2,non-existent-id]”	
     *    _**exp. response**_:  “Proposals not found”	
-    *    _**result**_: 	 no data displayed
+    *    _**result**_: 	 no data displayed? displayed data of good ID's?
+
 1.  **wrong format of `id` in the `id_set` array**
     *   e.g.**`id_set`**	 = “[1,2,r]”	
     *    _**exp. response**_:  “Id format error”	
-    *    _**result**_: 	 no data displayed
+    *    _**result**_: 	 no data displayed? displayed data of good ID's?
+
 1.  **empty `id_set` set array**
     *   e.g.**`id_set`**	 = “[]”	
     *    _**exp. response**_:  “Proposals not found”	
@@ -127,20 +129,18 @@ test cases:
 
  > ### list_proposals
 
-
-
  * "start" : starting value for a query,
  * "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
  * "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
- * "limit" : result count will be limitied to this value,
+ * "limit" : result count will be limited to this value,
  * "status" : show results only with given status (active, inactive, all)
 
 1.  **non-existent `start` account**
     *   e.g.**`start`**	 = “fake_start_account”	
     *    _**exp. response**_:  “Creator account doesn’t exist”	
-    *    _**result**_: 	 no data created
+    *    _**result**_: 	 list start since closest next, previous account? next? previous? empty string?
 
-1. wrong parameter for **`order_by`**
+1. wrong parameter for **`order_by`**?
 
 '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
 
