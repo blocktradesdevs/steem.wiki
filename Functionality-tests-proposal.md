@@ -1,6 +1,6 @@
 # cli_wallet functional tests proposal
 
-## 1. Functionality tests for expected , propper data.
+## 1. Functionality tests for expected , proper data.
 
   ### Data entry (SPS transactions):
  >  ###  create_proposal 
@@ -16,7 +16,7 @@
 
 ###  Data entry (SPS transactions):
 >  ### [create_proposal](_create_proposal) 
-test cases:
+test cases (_**...to be continued...**_):
 
 1.  **non-existent `creator`**
     *   e.g.**`creator`**	 = “fake_creator”	
@@ -69,7 +69,7 @@ test cases:
 *   "proposal_ids" : [1,2,3], 
 *   "approve" : false
 
-test cases:
+test cases (_**...to be continued...**_):
 
 1.  **non-existent `voter`**
     *   e.g.**`voter`**	 = “fake_voter”	
@@ -85,7 +85,7 @@ test cases:
 * "proposal_owner" : "blocktrades",
 *   "proposal_ids" : [1,2,3]
 
-test cases:
+test cases (_**...to be continued...**_):
 
 1.  **non-existent `proposal_owner`**
     *   e.g.**`proposal_owner`**	 = “fake_proposal_owner”	
@@ -110,7 +110,7 @@ test cases:
 
  * "id_set" : [list of ids]
 
-test cases:
+test cases(_**...to be continued...**_):
 
 1.  **non-existent `id` in the `id_set` array**
     *   e.g.**`id_set`**	 = “[1,2,non-existent-id]”	
@@ -134,14 +134,17 @@ test cases:
  * "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
  * "limit" : result count will be limited to this value,
  * "status" : show results only with given status (active, inactive, all)
+ * "last_id" : optional id of the record to start iteration, useful when record count is greater than limit **?**
+
+test cases(_**...to be continued...**_)
 
 1.  **non-existent `start` account**
     *   e.g.**`start`**	 = “fake_start_account”	
     *    _**exp. response**_:  “Creator account doesn’t exist”	
-    *    _**result**_: 	 list start since closest next, previous account? next? previous? empty string?
+    *    _**result**_: 	 list start since closest next, previous account? empty string?
 
 1. parameter for **`order_by`** not consistent with **`start`**
-    *   e.g.**`start`**	 = “start_account” and  **`order_by`** = **`by_start_date`**
+    *   e.g.**`start`**	 = “blocktrades” and  **`order_by`** param. = **`by_start_date`**
 
 '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
 
@@ -154,6 +157,20 @@ test cases:
 
 
 '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all"}}' 
+
+test cases(_**...to be continued...**_)
+
+1.  **non-existent `start` account**
+    *   e.g.**`start`**	 = “fake_start_account”	
+    *    _**exp. response**_:  “Creator account doesn’t exist”	
+    *    _**result**_: 	 list start since closest next, previous account? empty string?
+
+
+1. parameter for **`order_by`** not consistent with **`start`**
+    *   e.g.**`start`**	 = “blocktrades” and  **`order_by`** param. = **`by_start_date`**
+
+
+
 
 ## 3.  Tests of transaction consistency.
        ...to be explicated...
