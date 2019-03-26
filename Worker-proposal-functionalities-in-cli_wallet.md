@@ -69,24 +69,25 @@ _update_proposal_votes "jack789" [1] false true_
 **2.3 Usage example of _list_proposals_**
 
 Syntax is as follows : 
-*   **list_proposals** start order_by order_type limit active
+*   **list_proposals** start order_by order_type limit active last_id
 
 where:
   *  **start**      - starting value for querying results,
   *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **status**     - select proposal to list ["active", "inactive", "all"].
+  *  **status**     - select proposal to list ["active", "inactive", "expired", "all"].
+  *  **last_id**    - id of the proposal to start listing, helpful when one need to paginate results k where k > limit (id or empty string)
 
 Usage example :
 
-_list_proposals "" "creator" "asc" 10 1_
+_list_proposals "" "creator" "asc" 10 1 ""_
 
-_list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 "inactive"_
+_list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 "inactive" ""_
 
-_list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 "active"_
+_list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 "active" ""_
 
-_list_proposals 10 "total_votes" "asc" 10 "all"_
+_list_proposals 10 "total_votes" "asc" 10 "all" ""_
 
 **2.4 Usage example of _list_voter_proposals_**
 
