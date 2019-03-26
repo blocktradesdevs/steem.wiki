@@ -140,6 +140,8 @@ test cases:
     *    _**exp. response**_:  “Creator account doesn’t exist”	
     *    _**result**_: 	 no data created
 
+1. wrong parameter for **`order_by`**
+
 '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
 
  > ### list_voter_proposals
