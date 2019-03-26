@@ -16,7 +16,12 @@
 
 ###  Data entry (SPS transactions):
 >  ### [create_proposal](_create_proposal) 
+
+**new** `broadcast - should transaction be broadcasted or not.`
+
 test cases (_**...to be continued...**_):
+
+
 
 1.  **non-existent `creator`**
     *   e.g.**`creator`**	 = “fake_creator”	
@@ -68,6 +73,7 @@ test cases (_**...to be continued...**_):
  *  "voter" : "blocktrades", 
 *   "proposal_ids" : [1,2,3], 
 *   "approve" : false
+* **new** `broadcast - should transaction be broadcasted or not.`
 
 test cases (_**...to be continued...**_):
 
@@ -84,6 +90,7 @@ test cases (_**...to be continued...**_):
 > ### **remove_proposal**
 * "proposal_owner" : "blocktrades",
 *   "proposal_ids" : [1,2,3]
+* new `broadcast - should transaction be broadcasted or not.`
 
 test cases (_**...to be continued...**_):
 
