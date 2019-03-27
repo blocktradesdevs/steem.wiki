@@ -152,6 +152,31 @@ test cases(_**...to be continued...**_)
 
 1. parameter for **`order_by`** not consistent with **`start`**
     *   e.g.**`start`**	 = “blocktrades” and  **`order_by`** param. = **`by_start_date`**
+    *    _**exp. response**_:
+    *    _**result**_: 
+
+1. fault parameter of **`order_by`** 
+    *   e.g.**`order_by`** :"by_kreator"
+    *    _**exp. response**_:
+    *    _**result**_: 
+
+1. fault parameter of **`order_direction`** 
+    *   e.g.**`order_direction`** :"direktion_askending"
+    *    _**exp. response**_:
+    *    _**result**_: 
+
+1. fault parameter of **`limit`** 
+    *   e.g.**`limit`** :"one"
+    *    _**exp. response**_:
+    *    _**result**_: 
+
+1. fault parameter of **`status`** 
+    *   e.g.**`status`** :"al"
+    *    _**exp. response**_:
+    *    _**result**_: 
+
+
+
 
 '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
 
