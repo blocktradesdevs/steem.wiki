@@ -17,7 +17,6 @@
 ###  Data entry (SPS transactions):
 >  ### [create_proposal](_create_proposal) 
 
-**new** `broadcast - should transaction be broadcasted or not.`
 
 test cases (_**...to be continued...**_):
 
@@ -103,6 +102,11 @@ test cases (_**...to be continued...**_):
 
 test cases (_**...to be continued...**_):
 
+1. **missing ANY parameter**
+    *    _**exp. response**_:  “Invalid parameter number”	
+    *    _**result**_: 	 no action performed
+
+
 1.  **non-existent `voter`**
     *   e.g.**`voter`**	 = “fake_voter”	
     *    _**exp. response**_:  “Voter account doesn’t exist”	
@@ -111,7 +115,9 @@ test cases (_**...to be continued...**_):
     *   e.g.**`proposal_ids`**	 = “fake_proposal_ids”	
     *    _**exp. response**_:  “Proposals not found”	
     *    _**result**_: 	 no data changed
-
+1. **wrong `broadcast` parameter value **
+    *    _**exp. response**_:  “Invalid broadcast parameter”	
+    *    _**result**_: 	 no data changed
 
 > ### **remove_proposal**
 * "proposal_owner" : "blocktrades",
@@ -120,14 +126,21 @@ test cases (_**...to be continued...**_):
 
 test cases (_**...to be continued...**_):
 
+1. **missing ANY parameter**
+    *    _**exp. response**_:  “Invalid parameter number”	
+    *    _**result**_: 	 no action performed
+
+
 1.  **non-existent `proposal_owner`**
     *   e.g.**`proposal_owner`**	 = “fake_proposal_owner”	
     *    _**exp. response**_:  “Proposal_owner account doesn’t exist”	
     *    _**result**_: 	 no data changed
+
 1.  **non-existent `proposal_ids` in the array**
     *   e.g.**`proposal_ids`**	 = “[1,2,non-existent-id]”	
     *    _**exp. response**_:  “Proposals not found”	
     *    _**result**_: 	 no data changed
+
 1.  **wrong format of `proposal_ids` in the array**
     *   e.g.**`proposal_ids`**	 = “[1,2,r]”	
     *    _**exp. response**_:  “Proposals not found”	
@@ -184,12 +197,12 @@ test cases(_**...to be continued...**_)
 1. fault parameter of **`order_by`** 
     *   e.g.**`order_by`** :"by_kreator"
     *    _**exp. response**_:
-    *    _**result**_: list ordered by `creator`
+    *    _**result**_: list ordered by `creator` by default
 
 1. fault parameter of **`order_direction`** 
     *   e.g.**`order_direction`** :"direktion_askending"
     *    _**exp. response**_:
-    *    _**result**_: list ordered by `creator`
+    *    _**result**_: list ordered by `creator` by default
 
 1. fault parameter of **`limit`** 
     *   e.g.**`limit`** :"one"
