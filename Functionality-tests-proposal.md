@@ -4,6 +4,7 @@
 
   ### Data entry (SPS transactions):
  >  ###  create_proposal 
+Right data e.g. `create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" true`
  > ### update_proposal_votes
  > ### remove_proposal 
 
@@ -240,7 +241,20 @@ test cases(_**...to be continued...**_)
 1. parameter for **`order_by`** not consistent with **`start`**
     *   e.g.**`start`**	 = “blocktrades” and  **`order_by`** param. = **`by_start_date`**
 
+1. fault parameter of **`order_direction`** 
+    *   e.g.**`order_direction`** :"direktion_askending"
+    *    _**exp. response**_:
+    *    _**result**_: list ordered by `creator` by default
 
+1. fault parameter of **`limit`** 
+    *   e.g.**`limit`** :"one"
+    *    _**exp. response**_:
+    *    _**result**_: 
+
+1. fault parameter of **`status`** 
+    *   e.g.**`status`** :"al"
+    *    _**exp. response**_:
+    *    _**result**_: 
 
 
 ## 3.  Tests of transaction consistency.
