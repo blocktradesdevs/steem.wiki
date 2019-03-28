@@ -4,7 +4,8 @@
 
   ### Data entry (SPS transactions):
  >  ###  create_proposal 
-Right data e.g. `create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" true`
+Right data e.g.
+ `create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" true`
  > ### update_proposal_votes
  > ### remove_proposal 
 
@@ -96,10 +97,6 @@ test cases (_**...to be continued...**_):
 
 
 > ### **update_proposal_votes**
- *  "voter" : "blocktrades", 
-*   "proposal_ids" : [1,2,3], 
-*   "approve" : false
-* **new** `broadcast - should transaction be broadcasted or not.`
 
 test cases (_**...to be continued...**_):
 
@@ -121,9 +118,6 @@ test cases (_**...to be continued...**_):
     *    _**result**_: 	 no data changed
 
 > ### **remove_proposal**
-* "proposal_owner" : "blocktrades",
-*   "proposal_ids" : [1,2,3]
-* new `broadcast - should transaction be broadcasted or not.`
 
 test cases (_**...to be continued...**_):
 
@@ -151,11 +145,15 @@ test cases (_**...to be continued...**_):
     *    _**exp. response**_:  “Proposals not found”	
     *    _**result**_: 	 no data changed
 
+1. **wrong `broadcast` parameter value **
+    *    _**exp. response**_:  “Invalid broadcast parameter”	
+    *    _**result**_: 	 no data changed
+
+
 
 ### Data listing (SPS API Plugin): 
- > ### find_proposals
 
- * "id_set" : [list of ids]
+ > ### find_proposals
 
 test cases(_**...to be continued...**_):
 
@@ -176,11 +174,6 @@ test cases(_**...to be continued...**_):
 
  > ### list_proposals
 
- * "start" : starting value for a query,
- * "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
- * "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
- * "limit" : result count will be limited to this value,
- * "status" : show results only with given status (active, inactive, all)
  * "last_id" : optional id of the record to start iteration, useful when record count is greater than limit **?**
 
 test cases(_**...to be continued...**_)
@@ -215,20 +208,10 @@ test cases(_**...to be continued...**_)
     *    _**exp. response**_:
     *    _**result**_: 
 
-
-
-
-'{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' 
-
  > ### list_voter_proposals
-* "start" : starting value for a query,
-*   "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
-*   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
+
 *   "limit" : result count will be limitied to this value,
 *   "status" : show results only with given status (active, inactive, all)
-
-
-'{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all"}}' 
 
 test cases(_**...to be continued...**_)
 
