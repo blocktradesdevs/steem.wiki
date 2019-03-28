@@ -21,7 +21,9 @@
 
 test cases (_**...to be continued...**_):
 
-
+1. **missing ANY parameter**
+    *    _**exp. response**_:  “Invalid parameter number”	
+    *    _**result**_: 	 no action performed
 
 1.  **non-existent `creator`**
     *   e.g.**`creator`**	 = “fake_creator”	
@@ -62,11 +64,35 @@ test cases (_**...to be continued...**_):
     *   e.g.**`end_date`**	 <	NOW
     *    _**exp. response**_:  “End date earlier than NOW”	
     *    _**result**_: 	 no data created
-1. **fault `url`**
-    *   e.g.**`url`**	 = 	“fake_url”
-    *    _**exp. response**_:  “URL error”	
+
+1. **fault `daily_pay` symbol**
+    *   e.g.**`daily_pay`**	 = 	“ 10000.000 PLN”
+    *    _**exp. response**_:  “Unknown asset symbol”	
     *    _**result**_: 	 no data created
 
+1. **negative `daily_pay` amount**
+    *   e.g.**`daily_pay`**	 = 	“-10000.000 SBD”
+    *    _**exp. response**_:  “Asset amount cannot be negative”	
+    *    _**result**_: 	 no data created
+
+1. **fault `daily_pay` precision**
+    *   e.g.**`daily_pay`**	 = 	“10000.0000 SBD”
+    *    _**exp. response**_:  “Invalid decimal_places”	
+    *    _**result**_: 	 no data created
+
+1. **fault `url` format**
+    *   e.g.**`url`**: longer than 256
+    *    _**exp. response**_:  “permlink is not valid size”	
+    *    _**result**_: 	 no data created
+
+1. **fault `url` format**
+    *   e.g.**`url`**: contains "!"
+    *    _**exp. response**_:  “Invalid permlink character: !”	
+    *    _**result**_: 	 no data created
+
+1. **wrong `broadcast` parameter value **
+    *    _**exp. response**_:  “Invalid broadcast parameter”	
+    *    _**result**_: 	 no data created
 
 
 > ### **update_proposal_votes**
@@ -148,22 +174,22 @@ test cases(_**...to be continued...**_)
 1.  **non-existent `start` account**
     *   e.g.**`start`**	 = “fake_start_account”	
     *    _**exp. response**_:  “Creator account doesn’t exist”	
-    *    _**result**_: 	 list start since closest next, previous account? empty string?
+    *    _**result**_: 	 list start since closest account
 
 1. parameter for **`order_by`** not consistent with **`start`**
     *   e.g.**`start`**	 = “blocktrades” and  **`order_by`** param. = **`by_start_date`**
     *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**result**_: list ordered by `creator`
 
 1. fault parameter of **`order_by`** 
     *   e.g.**`order_by`** :"by_kreator"
     *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**result**_: list ordered by `creator`
 
 1. fault parameter of **`order_direction`** 
     *   e.g.**`order_direction`** :"direktion_askending"
     *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**result**_: list ordered by `creator`
 
 1. fault parameter of **`limit`** 
     *   e.g.**`limit`** :"one"
