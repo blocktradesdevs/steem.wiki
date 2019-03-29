@@ -144,15 +144,26 @@ test cases (_**...to be continued...**_):
     *    _**exp. response**_:  “Invalid parameter number”	
     *    _**result**_: 	 no action performed
 
-
 1.  **non-existent `voter`**
     *   e.g.**`voter`**	 = “fake_voter”	
     *    _**exp. response**_:  “Voter account doesn’t exist”	
     *    _**result**_: 	 no data changed
-1.  **non-existent `proposal_ids`**
-    *   e.g.**`proposal_ids`**	 = “fake_proposal_ids”	
-    *    _**exp. response**_:  “Proposals not found”	
+
+1.  **non-existent `proposal_ids` in the array**
+    *   e.g.**`proposal_ids`**	 = “[1,2,non-existent-id]”	
+    *    _**exp. response**_: 	
+    *    _**result**_: 	 updated ok id's proposals
+
+1.  **wrong format of `proposal_ids` in the array**
+    *   e.g.**`proposal_ids`**	 = “[1,2,r]”	
+    *    _**exp. response**_:  type error mesage	
+    *    _**result**_: 	 no data changed**?**
+
+1.  **empty `proposal_ids`  array**
+    *   e.g.**`proposal_ids`**	 = “[]”	
+    *    _**exp. response**_: 	
     *    _**result**_: 	 no data changed
+
 1. **wrong `broadcast` parameter value **
     *    _**exp. response**_:  “Invalid broadcast parameter”	
     *    _**result**_: 	 no data changed
