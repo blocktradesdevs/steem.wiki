@@ -3,22 +3,58 @@
 ## 1. Functionality tests for expected , proper data.
 
   ### Data entry (SPS transactions):
+
  >  ###  create_proposal 
 Right data e.g.
- `create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" true`
+1.  `create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" true`
+   *    _**result**_: proposal created  & broadcasted
+
+1. `create_proposal "blocktrades" "treasury" "2019-03-01T00:00:00" "2019-04-01T00:00:00" "1500.000 SBD" "this is subject" "mypermalink" false`
+   *    _**result**_: proposal created but **not** broadcasted
+
+
+
  > ### update_proposal_votes
+Right data e.g.
+1. `update_proposal_votes "jack789" [3,67,44,1] true true`
+   *    _**result**_: proposal approved & broadcasted
+
+1. `update_proposal_votes "jack789" [3,67,44,1] false true`
+     *    _**result**_: proposal **not** approved & broadcasted
+
+
  > ### remove_proposal 
+Right data e.g.
+1. `remove_proposal "initminer" [14,25,15] true`
+    *    _**result**_: proposals removed , broadcasted
 
 ### Data listing (SPS API Plugin): 
- > ### find_proposals
  > ### list_proposals
+Right data e.g.
+ 1. `list_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 "active" ""`
+    *    _**result**_: listed active proposals ordered by end date **descending**
+
+ 1. `list_proposals "2019-03-01T00:00:00" "end_date" "asc" 10 "active" ""`
+    *    _**result**_: listed active proposals ordered by end date **ascending**
+
+
+ > ### find_proposals
+Right data e.g.
+1. `find_proposals [1,2,3,4]`
+   *    _**result**_: list of 4 proposals 1,2,3,4
+
  > ### list_voter_proposals
+Right data e.g.
+1. `list_voter_proposals "initminer" "start_date" "desc" 10 "inactive"`
+*    _**result**_: list of inactive voter proposals
 
 ## 2. Functionality tests for unexpected / inconsistent data.
 
 ###  Data entry (SPS transactions):
->  ### [create_proposal](_create_proposal) 
 
+***
+
+ >  ### [create_proposal](_create_proposal) 
 
 test cases (_**...to be continued...**_):
 
@@ -32,7 +68,7 @@ test cases (_**...to be continued...**_):
     *    _**result**_: 	 no data created
 
 1. **non-existent `receiver`**
-    *  e.g. **`receiver`**	 = “fake_creator”	
+    *  e.g. **`receiver`**	 = “fake_receiver”	
     *    _**exp. response**_:  “Receiver account doesn’t exist”	
     *    _**result**_: 	 no data created
 
@@ -92,8 +128,12 @@ test cases (_**...to be continued...**_):
     *    _**result**_: 	 no data created
 
 1. **wrong `broadcast` parameter value **
-    *    _**exp. response**_:  “Invalid broadcast parameter”	
+    *    _**exp. response**_:  error message	
     *    _**result**_: 	 no data created
+
+
+***
+
 
 
 > ### **update_proposal_votes**
@@ -117,7 +157,13 @@ test cases (_**...to be continued...**_):
     *    _**exp. response**_:  “Invalid broadcast parameter”	
     *    _**result**_: 	 no data changed
 
+
+***
+
+
+
 > ### **remove_proposal**
+
 
 test cases (_**...to be continued...**_):
 
@@ -126,32 +172,33 @@ test cases (_**...to be continued...**_):
     *    _**result**_: 	 no action performed
 
 
-1.  **non-existent `proposal_owner`**
-    *   e.g.**`proposal_owner`**	 = “fake_proposal_owner”	
-    *    _**exp. response**_:  “Proposal_owner account doesn’t exist”	
+1.  **`deleter`** not authorised to remove !== **`proposal_creator`**
+    *    _**exp. response**_:  error message	
     *    _**result**_: 	 no data changed
 
 1.  **non-existent `proposal_ids` in the array**
     *   e.g.**`proposal_ids`**	 = “[1,2,non-existent-id]”	
-    *    _**exp. response**_:  “Proposals not found”	
-    *    _**result**_: 	 no data changed
+    *    _**exp. response**_: 	
+    *    _**result**_: 	 removed ok id's proposals
 
 1.  **wrong format of `proposal_ids` in the array**
     *   e.g.**`proposal_ids`**	 = “[1,2,r]”	
-    *    _**exp. response**_:  “Proposals not found”	
-    *    _**result**_: 	 no data changed
+    *    _**exp. response**_:  type error mesage	
+    *    _**result**_: 	 no data changed**?**
 1.  **empty `proposal_ids`  array**
     *   e.g.**`proposal_ids`**	 = “[]”	
-    *    _**exp. response**_:  “Proposals not found”	
+    *    _**exp. response**_: 	
     *    _**result**_: 	 no data changed
 
 1. **wrong `broadcast` parameter value **
-    *    _**exp. response**_:  “Invalid broadcast parameter”	
-    *    _**result**_: 	 no data changed
+    *    _**exp. response**_:  error message	
+    *    _**result**_: 	 no data created
 
 
 
 ### Data listing (SPS API Plugin): 
+
+***
 
  > ### find_proposals
 
@@ -160,17 +207,21 @@ test cases(_**...to be continued...**_):
 1.  **non-existent `id` in the `id_set` array**
     *   e.g.**`id_set`**	 = “[1,2,non-existent-id]”	
     *    _**exp. response**_:  “Proposals not found”	
-    *    _**result**_: 	 no data displayed? displayed data of good ID's?
+    *    _**result**_: displayed data of good ID's
 
 1.  **wrong format of `id` in the `id_set` array**
     *   e.g.**`id_set`**	 = “[1,2,r]”	
-    *    _**exp. response**_:  “Id format error”	
-    *    _**result**_: 	 no data displayed? displayed data of good ID's?
+    *    _**exp. response**_:  “error message”	
+    *    _**result**_: 	 no data displayed
 
 1.  **empty `id_set` set array**
     *   e.g.**`id_set`**	 = “[]”	
     *    _**exp. response**_:  “Proposals not found”	
     *    _**result**_: 	 no data displayed
+
+
+***
+
 
  > ### list_proposals
 
@@ -180,7 +231,7 @@ test cases(_**...to be continued...**_)
 
 1.  **non-existent `start` account**
     *   e.g.**`start`**	 = “fake_start_account”	
-    *    _**exp. response**_:  “Creator account doesn’t exist”	
+    *    _**exp. response**_: 
     *    _**result**_: 	 list start since closest account
 
 1. parameter for **`order_by`** not consistent with **`start`**
@@ -196,48 +247,55 @@ test cases(_**...to be continued...**_)
 1. fault parameter of **`order_direction`** 
     *   e.g.**`order_direction`** :"direktion_askending"
     *    _**exp. response**_:
-    *    _**result**_: list ordered by `creator` by default
+    *    _**result**_: list ordered ascending **?**
 
 1. fault parameter of **`limit`** 
     *   e.g.**`limit`** :"one"
-    *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**exp. response**_: type error message**?**
+    *    _**result**_: no data listed **?**
 
 1. fault parameter of **`status`** 
     *   e.g.**`status`** :"al"
-    *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**exp. response**_:type error message **?**
+    *    _**result**_: all data listed **?**
+
+
+
+***
+
 
  > ### list_voter_proposals
-
-*   "limit" : result count will be limitied to this value,
-*   "status" : show results only with given status (active, inactive, all)
 
 test cases(_**...to be continued...**_)
 
 1.  **non-existent `start` account**
     *   e.g.**`start`**	 = “fake_start_account”	
-    *    _**exp. response**_:  “Creator account doesn’t exist”	
-    *    _**result**_: 	 list start since closest next, previous account? empty string?
+    *    _**exp. response**_: 
+    *    _**result**_: 	 list start since closest account
 
 
 1. parameter for **`order_by`** not consistent with **`start`**
     *   e.g.**`start`**	 = “blocktrades” and  **`order_by`** param. = **`by_start_date`**
+    *    _**exp. response**_:
+    *    _**result**_: list ordered by `creator`
 
 1. fault parameter of **`order_direction`** 
     *   e.g.**`order_direction`** :"direktion_askending"
     *    _**exp. response**_:
-    *    _**result**_: list ordered by `creator` by default
+    *    _**result**_: list ordered ascending **??**
 
 1. fault parameter of **`limit`** 
     *   e.g.**`limit`** :"one"
-    *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**exp. response**_: type error message **??**
+    *    _**result**_: no data listed **??**
 
 1. fault parameter of **`status`** 
     *   e.g.**`status`** :"al"
-    *    _**exp. response**_:
-    *    _**result**_: 
+    *    _**exp. response**_:type error message **??**
+    *    _**result**_: all data listed **??**
+
+
+***
 
 
 ## 3.  Tests of transaction consistency.
