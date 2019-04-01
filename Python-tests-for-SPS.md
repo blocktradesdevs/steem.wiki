@@ -23,6 +23,12 @@ All scripts can be run in two modes. In the first mode user have to run steemd n
 `--config_path` -- Path to source config.ini file. Config file will be copied from locationg given in path to working dir. Default is set to `./steem_utils/resources/config.ini.in`.
 
 ## steempy_sps_tests.py
+Script performs all available operations with SPS. This script will test: creating proposal, listing proposals in various ways, vote for proposal, list voters for given proposal, remove proposal and will test pagination algorithms.
+
+Usage:
+`./steempy_sps_tests.py creator receiver creator-priv-key`
+
+Creator is a account name which will create test proposals, receiver is an account to receive funds from proposal. Creator-priv-key is a private key for creator account. 
 
 ## proposal_payment_distribution_test.py
 
