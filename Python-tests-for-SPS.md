@@ -14,6 +14,12 @@ Install the library:
 `sudo python3 setup.py install`
 
 # Python testing scripts
+All scripts can be run in two modes. In the first mode user have to run steemd node by hand in the second the testing script will run selected node by itself, run the test and shutdown the node. For the second node to work one can set some parameters:
+`--run-steemd` -- Path to steemd executable. Warning: using this option will erase contents of selected steemd working directory.
+
+`--working_dir` -- Path to steemd working directory. Default is: `/tmp/steemd-data/`
+
+`--config_path` -- Path to source config.ini file. Config file will be copied from locationg given in path to working dir. Defalt is set to `./steem_utils/resources/config.ini.in`.
 
 ## steempy_sps_tests.py
 
