@@ -220,7 +220,7 @@ test cases (_**...to be continued...**_):
 
 
 1.  **`deleter`** not authorised to remove !== **`proposal_creator`**
-    *    _**exp. response**_:  error message	
+    *    _**exp. response**_:  "Only proposal owner can remove it..."	
     *    _**result**_: 	 no data changed
 
 1.  **non-existent `proposal_ids` in the array**
@@ -246,7 +246,7 @@ test cases (_**...to be continued...**_):
 
 1. **wrong `broadcast` parameter value **
     *    _**exp. response**_:  error message	
-    *    _**result**_: 	 no data created
+    *    _**result**_: 	 no data changed
 
 
 
@@ -256,7 +256,7 @@ test cases (_**...to be continued...**_):
 
  > ### find_proposals
 
-test cases(_**...to be continued...**_):
+test cases:
 
 1.  **non-existent `id` in the `id_set` array**
     *   e.g.**`id_set`**	 = “[1,2,non-existent-id]”	
@@ -284,8 +284,6 @@ test cases(_**...to be continued...**_):
 
 
  > ### list_proposals
-
- * "last_id" : optional id of the record to start iteration, useful when record count is greater than limit **?**
 
 test cases(_**...to be continued...**_)
 
