@@ -1,4 +1,4 @@
-** Abstract: ** In this document we describe testing scripts for SPS.
+**Abstract:** In this document we describe testing scripts for SPS.
 
 # Prerequisites
 In order for scripts to work on musy first download and install `steempy` library with support for SPS. One can download current version with git command:
