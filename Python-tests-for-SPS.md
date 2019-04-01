@@ -31,6 +31,18 @@ Usage:
 Creator is a account name which will create test proposals, receiver is an account to receive funds from proposal. Creator-priv-key is a private key for creator account. 
 
 ## proposal_payment_distribution_test.py
+Script will test payments for proposals. This test will: create testing accounts, each account will create one proposal, each account will vote for all proposals. Using debug node api blocks will be produced, payment for proposlas will be verified with expected value.
+
+Usage:
+`./proposal_payment_distribution_test.py creator treasury creator-priv-key`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
 
 ## list_proposals_tests.py
+Script will test various combinations of parameters for list_proposals operations. This test will: create proposals and will list_proposals in various ways using varying parameters.
+
+Usage:
+`./list_proposals_tests.py creator receiver creator-priv-key`
+
+Creator is a account name which will create test proposals, receiver is an account to receive funds from proposal. Creator-priv-key is a private key for creator account. 
 
