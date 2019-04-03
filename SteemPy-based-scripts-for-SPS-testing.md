@@ -46,3 +46,10 @@ Usage:
 
 Creator is a account name which will create test proposals, receiver is an account to receive funds from proposal. Creator-priv-key is a private key for creator account. 
 
+## id_collision_test.py
+Manual test for ID collision in situation where several transactions are sent to different API nodes.
+
+Usage:
+`./id_collision_test.py <proposal creator> <proposal receiver> <creator private key> <api node 1> <api node 2> ... <api node N>`
+
+For each API node a create_proposal transaction is created and then sent to all API nodes at once. Then API nodes are called for IDs of created proposals. IDs are listed in groups, grouped by API node. Then test waits 5 blocks and checks again for proposal IDs.
