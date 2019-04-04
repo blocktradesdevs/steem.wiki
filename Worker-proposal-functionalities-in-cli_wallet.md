@@ -1,4 +1,4 @@
-This wiki will present way of using two new cli_wallet functions for worker proposal purpose.
+This wiki will present way of using new cli_wallet functions for worker proposal purpose.
 
 **0. Introduction.**
 
