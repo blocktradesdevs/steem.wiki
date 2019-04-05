@@ -35,10 +35,12 @@ This method allows to list all working proposal in the system. This method expec
   "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
   "limit" : result count will be limitied to this value,
-  "status" : show results only with given status (active, inactive, expired, all),
+  "status" : show results only with given status (active, inactive, expired, all, votable),
   "last_id" : optional id of the record to start iteration, useful when record count is greater than limit
 }
 ```
+**Note**: votable status is a status describing proposal that can be voted so (inactive or active)
+
 **Note**: please note that start value and parameter chosen in order_by are bound. If you chose by_start_date a start parameter have to be in date format etc.
 
 Result of the call is a vector of structures holding proposal data:
@@ -67,8 +69,10 @@ This method allows to list all working proposals voted by voters which names beg
   "order_by" : results will be sorted by chosen parameter: by_creator, by_start_date, by_end_date, by_total_votes,
   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
   "limit" : result count will be limitied to this value,
-  "status" : show results only with given status (active, inactive, expired, all)
+  "status" : show results only with given status (active, inactive, expired, all, votable)
 }
+
+**Note**: votable status is a status describing proposal that can be voted so (inactive or active)
 ```
 
 Result of the call is a vector of structures holding proposal data:
