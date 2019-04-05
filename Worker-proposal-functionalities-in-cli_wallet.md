@@ -76,8 +76,10 @@ where:
   *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **status**     - select proposal to list ["active", "inactive", "expired", "all"].
+  *  **status**     - select proposal to list ["active", "inactive", "expired", "all", "votable"].
   *  **last_id**    - id of the proposal to start listing, helpful when one need to paginate results k where k > limit (id or empty string)
+
+**Note**: votable status is a status describing proposal that can be voted so (inactive or active)
 
 Usage example :
 
@@ -99,7 +101,9 @@ where:
   *  **order_by**   - select field by which list shall be sorted [[ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **status**     - select proposal to list ["active", "inactive", "all"].
+  *  **status**     - select proposal to list ["active", "inactive", "all", "votable"].
+
+**Note**: votable status is a status describing proposal that can be voted so (inactive or active)
 
 Usage example :
 
