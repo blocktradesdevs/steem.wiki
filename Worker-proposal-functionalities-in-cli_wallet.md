@@ -83,7 +83,7 @@ where:
 
 Usage example :
 
-_list_proposals "" "creator" "asc" 10 1 ""_
+_list_proposals "" "creator" "asc" 10 "all" ""_
 
 _list_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 "inactive" ""_
 
