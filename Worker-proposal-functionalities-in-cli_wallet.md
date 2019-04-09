@@ -76,8 +76,8 @@ where:
   *  **order_by**   - select field by which list shall be sorted [ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **status**     - select proposal to list ["active", "inactive", "expired", "all", "votable"].
-  *  **last_id**    - id of the proposal to start listing, helpful when one need to paginate results k where k > limit (id or empty string)
+  *  **status**     - select proposal to list ["active", "inactive", "expired", "all", "votable"],
+  *  **last_id**    - id of the proposal to start listing, helpful when one need to paginate results k where k > limit (id or empty string).
 
 **Note**: votable status is a status describing proposal that can be voted so (inactive or active)
 
@@ -101,19 +101,20 @@ where:
   *  **order_by**   - select field by which list shall be sorted [[ "creator", "start_date", "end_date", "total_votes"],
   *  **order_type** - sorting order ["asc" - ascending, "desc" - descending], 
   *  **limit**      - query limit,
-  *  **status**     - select proposal to list ["active", "inactive", "all", "votable"].
+  *  **status**     - select proposal to list ["active", "inactive", "all", "votable"],
+  *  **last_id**    - id of the proposal to start listing, helpful when one need to paginate results k where k > limit (id or empty string).
 
 **Note**: votable status is a status describing proposal that can be voted so (inactive or active)
 
 Usage example :
 
-_list_voter_proposals "initminer" "creator" "asc" 10 "active"_
+_list_voter_proposals "initminer" "creator" "asc" 10 "active" ""_
 
-_list_voter_proposals "initminer" "start_date" "desc" 10 "inactive"_
+_list_voter_proposals "initminer" "start_date" "desc" 10 "inactive" 5_
 
-_list_voter_proposals "initminer" "end_date" "desc" 10 "inactive"_
+_list_voter_proposals "initminer" "end_date" "desc" 10 "inactive" ""_
 
-_list_voter_proposals "initminer" "total_votes" "asc" 10 "all"_
+_list_voter_proposals "initminer" "total_votes" "asc" 10 "all" ""_
 
 **2.5 Usage example of _find_proposal_**
 
