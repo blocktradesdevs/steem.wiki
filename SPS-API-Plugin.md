@@ -132,7 +132,7 @@ And will get the results:
 
 As you can see we get 10 records with the same parameters in fields that are sortable (creator, start_date, end_date and total_votes). If there are more that 10 or even 1000 elements of the same type one will never leave first page. 
 
-With `last_is` one can simply make a next call:
+With `last_id` one can simply make a next call:
 `curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all","last_id":9}}' http://127.0.0.1:8751`
 
 And get next elements:
