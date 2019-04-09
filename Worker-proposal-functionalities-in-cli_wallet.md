@@ -110,11 +110,11 @@ Usage example :
 
 _list_voter_proposals "initminer" "creator" "asc" 10 "active" ""_
 
-_list_voter_proposals "initminer" "start_date" "desc" 10 "inactive" 5_
+_list_voter_proposals "2019-03-01T00:00:00" "start_date" "desc" 10 "inactive" 5_
 
-_list_voter_proposals "initminer" "end_date" "desc" 10 "inactive" ""_
+_list_voter_proposals "2019-03-01T00:00:00" "end_date" "desc" 10 "inactive" ""_
 
-_list_voter_proposals "initminer" "total_votes" "asc" 10 "all" ""_
+_list_voter_proposals 10 "total_votes" "asc" 10 "all" ""_
 
 **2.5 Usage example of _find_proposal_**
 
