@@ -59,6 +59,9 @@ Result of the call is a vector of structures holding proposal data:
 ```
 
 Curl example:
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all"}}' http://127.0.0.1:8751`
+
+Or with last_id:
 `curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_proposals","params":{"start":"blocktrades", "order_by":"by_creator", "order_direction":"direction_ascending","limit":1,"status":"all","last_id":2}}' http://127.0.0.1:8751`
 
 ## **list_voter_proposals**
@@ -70,6 +73,7 @@ This method allows to list all working proposals voted by voters which names beg
   "order_direction" : results can be sorted ascending and descending (direction_ascending, direction_descending),
   "limit" : result count will be limitied to this value,
   "status" : show results only with given status (active, inactive, expired, all, votable)
+  "last_id" : optional id of the record to start iteration, useful when record count is greater than limit
 }
 
 **Note**: votable status is a status describing proposal that can be voted so (inactive or active)
@@ -94,3 +98,6 @@ Result of the call is a vector of structures holding proposal data:
 
 Curl example:
 `curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all"}}' http://127.0.0.1:8751`
+
+Or with last_id:
+`curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all","last_id":5}}' http://127.0.0.1:8751`
