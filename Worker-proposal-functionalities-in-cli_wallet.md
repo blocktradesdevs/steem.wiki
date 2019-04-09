@@ -69,7 +69,7 @@ _update_proposal_votes "jack789" [1] false true_
 **2.3 Usage example of _list_proposals_**
 
 Syntax is as follows : 
-*   **list_proposals** start order_by order_type limit active last_id
+*   **list_proposals** start order_by order_type limit status last_id
 
 where:
   *  **start**      - starting value for querying results,
