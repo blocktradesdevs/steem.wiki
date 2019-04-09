@@ -94,7 +94,7 @@ _list_proposals 10 "total_votes" "asc" 10 "all" ""_
 **2.4 Usage example of _list_voter_proposals_**
 
 Syntax is as follows : 
-*   **_list_voter_proposals_** voter order_by order_type active
+*   **_list_voter_proposals_** start order_by order_type limit status last_id
 
 where:
   *  **start**      - starting value for a query,
