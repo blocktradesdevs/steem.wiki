@@ -101,3 +101,9 @@ Curl example:
 
 Or with last_id:
 `curl --data-binary '{"jsonrpc":"2.0","id":"2","method":"sps_api.list_voter_proposals", "params" : {"start" : "blocktrades","order_by":"by_creator", "order_direction":"direction_ascending","limit":10,"status":"all","last_id":5}}' http://127.0.0.1:8751`
+
+## **On usage of `last_id` with list_proposals and list_voter_proposals**:
+Common user case will be pagination scheme. Lets say that one wants to paginate trough the results with limit 10. In some cases there can be a possibility of obtaining result with the same records with record count greater that limit.
+In that situation pagination scheme will fail, one will be getting the same results all the time. 
+
+To prevent that situation the `last_id` parameter was introduced, it allows to specify id of the last displayed element. Next query will start from specified id not from the lower/upper bound as usual.
