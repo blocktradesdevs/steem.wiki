@@ -49,10 +49,10 @@ For each API node a create_proposal transaction is created and then sent to all 
 ## proposal_payment_test_001.py
 Script will test payments for proposals. This test will: 
 1. create testing accounts, 
-2. each account will create one proposal - in this scenatio all proposals have the same start and end date, 
+2. each account will create one proposal - in this scenario all proposals have the same start and end date, 
 3. each account will vote for all proposals, 
 4. using debug node api blocks will be produced, 
-5. payment for proposlas will be verified with expected value.
+5. payment for proposals will be verified with expected value.
 
 Usage (with running node):
 `./proposal_payment_test_001.py creator treasury creator-priv-key`
@@ -63,3 +63,103 @@ Usage (without running node):
 Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
 **Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
 
+## proposal_payment_test_002.py
+In this scenario all proposals have different start and end date.
+
+Usage (with running node):
+`./proposal_payment_test_002.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_002.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_003.py
+In this scenario we have one proposal with huge daily pay and couple with low daily pay, all proposals have the same number of votes, greedy proposal is first. All proposals have the same start and end date.
+
+Usage (with running node):
+`./proposal_payment_test_003.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_003.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_004.py
+In this scenario we have one proposal with huge daily pay and couple with low daily pay, all proposals have the same number of votes, greedy proposal is last. All proposals have the same start and end date.
+
+Usage (with running node):
+`./proposal_payment_test_004.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_004.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_005.py
+In this scenario we have one proposal with huge daily pay and couple with low daily pay, all proposals have the same number of votes, greedy proposal is first. All proposals have different start and end date.
+
+Usage (with running node):
+`./proposal_payment_test_005.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_005.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_006.py
+In this scenario we have one proposal with huge daily pay and couple with low daily pay all proposals have the same number of votes, greedy proposal is last. In this scenario proposals have different starting and ending dates.
+
+Usage (with running node):
+`./proposal_payment_test_006.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_006.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_007.py
+Script will test payments for proposals. This test will: 
+1. create few proposals - in this scenario proposals have the same starting and ending dates
+2. vote on them to show differences in asset distribution (depending on collected votes)
+3. wait for proposal payment phase
+4. Unvote one of the proposal during payment phase
+5. verify (using account history and by checking regular account balance) that given accounts have been correctly paid.
+
+Usage (with running node):
+`./proposal_payment_test_007.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_007.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_008.py
+In this scenario we have one proposal with huge daily pay and couple with low daily pay all proposals have the same number of votes, greedy proposal is last. In this scenario proposals have different starting and ending dates.
+
+Usage (with running node):
+`./proposal_payment_test_008.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_008.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
+
+## proposal_payment_test_008.py
+In this scenario we test circular payment, one proposal will pay to the treasury, other for to its creators.
+
+Usage (with running node):
+`./proposal_payment_test_008.py creator treasury creator-priv-key`
+
+Usage (without running node):
+`./proposal_payment_test_008.py creator treasury creator-priv-key --run-steemd path-to-steemd-exec`
+
+Creator is a account name which will create test accounts, treasury is an account to pay for proposals. Creator-priv-key is a private key for creator account. 
+**Note**: in order to test to work one have to provide private and public keys to testing accounts. Edit test file and provide required info in `accounts` table.
