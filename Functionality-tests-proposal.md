@@ -72,6 +72,30 @@ test cases (_**...to be continued...**_):
     *    _**exp. response**_:  type error message	
     *    _**result**_: 	 no data created
 
+
+1.  **fault `creator` format**
+    *   e.g.**`creator`**	 = “bloc--kńńades”	
+    *    _**exp. response**_:  type error message	
+    *    _**result**_: 	 no data created
+
+1.  **fault `creator` format**
+    *   e.g.**`creator`**	 = “bloc--k"ades”	
+    *    _**exp. response**_:  type error message	
+    *    _**result**_: 	 no data created
+
+1.  **fault `creator` format**
+    *   e.g.**`creator`**	 = “ 'blocktrades' ”	
+    *    _**exp. response**_:  type error message	
+    *    _**result**_: 	 no data created
+
+
+1.  **fault `creator` format**
+    *   e.g.**`creator`**	 = “صقفثلعتعةةغغ ”	
+    *    _**exp. response**_:  type error message	
+    *    _**result**_: 	 no data created
+
+
+
 1. **non-existent `receiver`**
     *  e.g. **`receiver`**	 = “fake_receiver”	
     *    _**exp. response**_:  “Receiver account doesn’t exist”	
